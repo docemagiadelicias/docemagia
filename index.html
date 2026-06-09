@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Doces Magia</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+body{
+margin:0;
+font-family:Poppins;
+background:#fff0f6;
+color:#333;
+}
+
+header{
+background:linear-gradient(135deg,#ff69b4,#c2185b);
+color:white;
+text-align:center;
+padding:25px;
+font-size:28px;
+font-weight:bold;
+}
+
+.hero{
+text-align:center;
+padding:60px 20px;
+background:#ffe4f1;
+}
+
+.hero h1{
+color:#c2185b;
+font-size:40px;
+}
+
+.hero p{
+font-size:18px;
+}
+
+.btn{
+display:inline-block;
+margin-top:15px;
+padding:12px 25px;
+background:#ff1493;
+color:white;
+border-radius:30px;
+text-decoration:none;
+font-weight:bold;
+}
+
+.produtos{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+padding:30px;
+}
+
+.card{
+background:white;
+border-radius:15px;
+padding:15px;
+box-shadow:0 4px 10px rgba(0,0,0,.1);
+text-align:center;
+}
+
+.card button{
+margin-top:10px;
+background:#ff1493;
+color:white;
+border:none;
+padding:10px;
+border-radius:10px;
+cursor:pointer;
+width:100%;
+}
+
+.carrinho{
+background:white;
+margin:20px;
+padding:20px;
+border-radius:15px;
+box-shadow:0 4px 10px rgba(0,0,0,.1);
+}
+
+.finalizar{
+background:#25D366;
+color:white;
+padding:15px;
+border:none;
+width:100%;
+border-radius:10px;
+cursor:pointer;
+font-size:16px;
+}
+
+footer{
+text-align:center;
+padding:20px;
+background:#c2185b;
+color:white;
+margin-top:40px;
+}
+
+.whatsapp{
+position:fixed;
+right:20px;
+bottom:20px;
+width:60px;
+height:60px;
+background:#25D366;
+color:white;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:30px;
+text-decoration:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+🍰 Doces Magia
+</header>
+
+<div class="hero">
+<h1>Doces feitos com amor 💖</h1>
+<p>Bolos, brigadeiros e cupcakes deliciosos</p>
+
+<a class="btn" href="https://wa.me/5562994340371" target="_blank">
+Fazer Pedido
+</a>
+</div>
+
+<section class="produtos">
+
+<div class="card">
+<h3>Bolo de Chocolate</h3>
+<p>R$ 45,00</p>
+<button onclick="add('Bolo de Chocolate',45)">Adicionar</button>
+</div>
+
+<div class="card">
+<h3>Brigadeiro Gourmet</h3>
+<p>R$ 3,50</p>
+<button onclick="add('Brigadeiro',3.5)">Adicionar</button>
+</div>
+
+<div class="card">
+<h3>Cupcake Especial</h3>
+<p>R$ 8,00</p>
+<button onclick="add('Cupcake',8)">Adicionar</button>
+</div>
+
+</section>
+
+<section class="carrinho">
+<h2>🛒 Seu Pedido</h2>
+
+<ul id="lista"></ul>
+
+<button class="finalizar" onclick="enviar()">
+Finalizar no WhatsApp
+</button>
+</section>
+
+<a class="whatsapp" href="https://wa.me/5562994340371" target="_blank">💬</a>
+
+<footer>
+© Doces Magia - Delícias artesanais
+</footer>
+
+<script>
+
+let carrinho = [];
+
+function add(nome, preco){
+carrinho.push({nome, preco});
+atualizar();
+}
+
+function atualizar(){
+let lista = document.getElementById("lista");
+lista.innerHTML = "";
+
+carrinho.forEach(item=>{
+let li = document.createElement("li");
+li.textContent = item.nome + " - R$ " + item.preco;
+lista.appendChild(li);
+});
+}
+
+function enviar(){
+let msg = "Olá! Quero fazer um pedido:%0A";
+
+carrinho.forEach(i=>{
+msg += "• " + i.nome + "%0A";
+});
+
+window.open("https://wa.me/5562994340371?text="+msg);
+}
+
+</script>
+
+</body>
+</html>
